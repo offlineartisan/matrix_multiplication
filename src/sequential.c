@@ -30,11 +30,7 @@ int main(int argc, char **argv)
 
     // calculate the result matrix sequential
     for (int i = 0; i < result_matrix->rows; i++) {
-        for (int j = 0; j < result_matrix->cols; j++) {
-            for (int k = 0; k < m_1->cols; k++) {
-                result_matrix->mat_data[i][j] += m_1->mat_data[i][k] * m_2->mat_data[k][j];
-            }
-        }
+        multiply_matrix_row(m_1, m_2, result_matrix, i);
     }
     
     print_matrix(result_matrix);

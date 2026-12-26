@@ -91,7 +91,6 @@ void *worker(void *param) {
 
     // get thread id
     int thread_id = data->id;
-    int count =     0;
     
     // get the parts of the matrix
     int thread_delta = data->result_matrix->rows/number_of_proc;
@@ -107,14 +106,9 @@ void *worker(void *param) {
     else
         endrow = data->result_matrix->rows;
 
-    // calculte the matrix part from startrow to endrow
+    // calculate the matrix part from startrow to endrow
     for (int i = startrow; i < endrow; i++) {
-        for (int j = 0; j < data->result_matrix->cols; j++) {
-            for (int k = 0; k < data->m_2->rows; k++) {
-                data->result_matrix->mat_data[i][j] += data->m_1->mat_data[i][k] * data->m_2->mat_data[k][j];
-                count++;
-            }
-        }
+        multiply_matrix_row(data->m_1, data->m_2, data->result_matrix, i);
     }
     
     // debug info
